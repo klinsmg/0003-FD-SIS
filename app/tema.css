@@ -1,0 +1,33 @@
+/* TEMA: OUE Sushi — cores do logo (vinho) e do site oficial (dourado). Tudo mais lê estas variáveis. */
+:root{
+  --fundo:#160507;
+  --superficie:#25090c;
+  --linha:#4a1c20;
+  --vinho:#5d0d10;
+  --primaria:#c9a96a;
+  --sobre-primaria:#2a0508; /* texto sobre o dourado */
+  --destaque:#e3c08d;
+  --creme:#ffffff;
+  --texto:#efe3e1;
+  --fundo-fundo:#0c0303;
+  --primaria-hover:#e3c08d;
+  --vinho-fundo:#2a0508;
+  --texto-fraco:#d4b3b6;
+  --texto-suave:#bd9a9d;
+  --texto-mudo:#9d7c7f;
+  --placeholder:#b08f92;
+  --neutro:#8f7275;
+  --ok:#3ddc84;
+  --erro:#e5484d;
+  --alerta:#e0a23a;       /* conexão caiu, pedido voltou */
+  --confirmado:#7c8cff;   /* etapa: confirmado (aguardando a cozinha) */
+  --confirmado-texto:#9aa6ff;
+  --preparo:#f08a24;      /* etapa: em preparo */
+  --fonte-titulo:var(--f-titulo),system-ui,sans-serif;
+  --fonte-script:var(--f-script),Georgia,serif;
+  --fonte-corpo:var(--f-corpo),system-ui,sans-serif;
+  --raio:12px;
+  --header-h:76px;
+  --sombra:#000;
+  --branco:#fff;
+}

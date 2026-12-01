@@ -1,0 +1,1 @@
+-- 008: sem carga inicial. Os produtos são cadastrados pela Loja no painel.
