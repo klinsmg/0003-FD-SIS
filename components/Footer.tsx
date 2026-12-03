@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import RodapeLinha from './RodapeLinha';
-import { nav } from './links';
+import { nav, nav2 } from './links';
 import { info, wa, mapa } from '@/lib/info';
 import { horariosLoja } from '@/lib/horarios';
+import { unidades } from '@/lib/conteudo';
 
 const sociais: [string, string, React.ReactNode][] = [
   ['Instagram', info.insta, <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" /></>],
@@ -16,7 +17,7 @@ export default async function Footer() {
   return (
     <footer>
       <div className="logo-s"><Logo size={96} /></div>
-      <p className="fome"><span>RESERVE</span> SUA MESA</p>
+      <p className="fome"><span>Reserve</span> a sua noite</p>
       <div className="sociais">
         {sociais.map(([nome, href, d]) => (
           <a key={nome} href={href} aria-label={nome} target="_blank" rel="noopener noreferrer">
@@ -24,8 +25,12 @@ export default async function Footer() {
           </a>
         ))}
       </div>
-      <div className="nav1">{[...nav, ['Reservar', '/reserva'] as const].map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</div>
-      <p className="end">{info.rua} · {info.bairro}<br />{horarios.map(([d, h]) => `${d}: ${h}`).join(' · ')}</p>
+      <nav className="nav1" aria-label="Rodapé">{[...nav, ...nav2].map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</nav>
+      <div className="rod-info">
+        <div><h2>{unidades.length > 1 ? 'Unidades' : 'Unidade'}</h2><p>{unidades.map(u => `OUE ${u.nome}`).join(' · ')}<br />{info.rua} · {info.bairro}</p></div>
+        <div><h2>Horários</h2><p>{horarios.map(([d, h]) => <span key={d}>{d}: {h}<br /></span>)}</p></div>
+        <div><h2>Contato</h2><p><a href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp {info.fone}</a><br /><a href={info.insta} target="_blank" rel="noopener noreferrer">Instagram {info.instaUser}</a></p></div>
+      </div>
       <RodapeLinha />
     </footer>
   );

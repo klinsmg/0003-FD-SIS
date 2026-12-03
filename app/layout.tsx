@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Montserrat, Cormorant_Garamond } from 'next/font/google';
+import { EB_Garamond, Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SemRodape from '@/components/SemRodape';
@@ -11,12 +11,13 @@ import { linhasHorario } from '@/lib/horarios';
 import { json, restauranteLd } from '@/lib/seo';
 import './tema.css';
 import './globals.css';
+import './oue.css';
 
-const titulo = Montserrat({ subsets: ['latin'], variable: '--f-titulo', display: 'swap' });
-const script = Cormorant_Garamond({ weight: '500', style: 'italic', subsets: ['latin'], variable: '--f-script', display: 'swap' });
-const corpo = Montserrat({ subsets: ['latin'], variable: '--f-corpo', display: 'swap' });
+const titulo = EB_Garamond({ weight: ['400'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--f-titulo', display: 'swap' });
+const script = EB_Garamond({ weight: '400', style: 'italic', subsets: ['latin'], variable: '--f-script', display: 'swap' });
+const corpo = Inter({ subsets: ['latin'], variable: '--f-corpo', display: 'swap' });
 
-const desc = 'OUE Sushi em Alphaville, Barueri: omakase com o chef Anderson Haruo, nos formatos One, Original e Especial. Reserve sua mesa pelo site.';
+const desc = 'OUE Sushi em Alphaville, Barueri: omakase com o chef Anderson Haruo, nos formatos One, Origin e Special. Reserve sua mesa pelo site.';
 const titulo_ = 'OUE Sushi | Omakase em Alphaville';
 // Google Search Console: GOOGLE_SITE_VERIFICATION = o código da tag "meta" (só o content)
 const verificacao = /^[\w-]{10,100}$/.test(process.env.GOOGLE_SITE_VERIFICATION ?? '') ? process.env.GOOGLE_SITE_VERIFICATION : undefined;
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   ...(verificacao && { verification: { google: verificacao } }),
 };
-export const viewport: Viewport = { themeColor: '#160507' };
+export const viewport: Viewport = { themeColor: '#120808' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = restauranteLd(await linhasHorario());

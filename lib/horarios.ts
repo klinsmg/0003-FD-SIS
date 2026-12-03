@@ -22,4 +22,4 @@ export const horariosLoja = cache(async (): Promise<readonly (readonly [string, 
   const grupos = linhas ? agruparHorarios(linhas) : [];
   return grupos.length ? grupos : info.horarios;
 });
-export const PAGINAS_COM_HORARIO = ['/', '/contato', '/reserva', '/llms.txt', '/llms-full.txt'];
+export const PAGINAS_COM_HORARIO = ['/', '/contato', '/reserva', '/unidades', '/chef-haruo', '/experiencia', '/llms.txt', '/llms-full.txt'];

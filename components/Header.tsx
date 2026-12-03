@@ -24,7 +24,7 @@ export default async function Header() {
       </header>
       <nav id="menu-mobile" className="menu" aria-label="Principal" x-show="open" x-cloak="" {...A({ 'x-on:click': 'open=false' })}>
         {itens.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}
-        <Link className="btn btn-p" href="/reserva">Reservar mesa</Link>
+        <Link className="btn btn-p" href="/reserva">Reservar uma mesa</Link>
       </nav>
     </div>
   );

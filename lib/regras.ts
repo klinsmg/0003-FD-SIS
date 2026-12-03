@@ -91,3 +91,18 @@ export function ehDev(email: string | null | undefined, lista = process.env.ADMI
   const devs = lista.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
   return !!email && devs.includes(email.trim().toLowerCase());
 }
+
+// ---------- Reserva: horários oferecidos no dia (a validação final continua no banco, create_reservation) ----------
+const min = (t: string) => { const [h, m] = t.split(':'); return Number(h) * 60 + Number(m ?? 0); };
+const fmt = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+// Horários de 30 em 30 min dentro do almoço e do jantar do dia (YYYY-MM-DD). Fechamento até a meia-noite ou depois conta como 24h.
+export function horariosDoDia(linhas: Horario[], data: string, passo = 30): string[] {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return [];
+  const [a, m, d] = data.split('-').map(Number);
+  const l = linhas.find(x => x.weekday === new Date(Date.UTC(a, m - 1, d)).getUTCDay());
+  if (!l || l.closed) return [];
+  const faixas: [number, number][] = [];
+  if (l.lunch_opens_at && l.lunch_closes_at) faixas.push([min(l.lunch_opens_at), min(l.lunch_closes_at)]);
+  if (l.opens_at && l.closes_at) { const ab = min(l.opens_at), fe = min(l.closes_at); faixas.push([ab, fe <= ab ? 1440 : fe]); }
+  return faixas.flatMap(([ab, fe]) => Array.from({ length: Math.max(0, Math.ceil((fe - ab) / passo)) }, (_, i) => ab + i * passo).filter(t => t < fe).map(fmt));
+}

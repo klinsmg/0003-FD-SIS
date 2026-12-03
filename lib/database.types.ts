@@ -933,6 +933,7 @@ export type Database = {
       }
     }
     Functions: {
+      submit_contact: { Args: { p_kind: string; p_name: string; p_phone: string; p_email: string; p_subject?: string; p_unit?: string; p_event_date?: string; p_event_type?: string; p_guests?: number; p_message?: string }; Returns: string }
       cancel_reservation: { Args: { p_id: string }; Returns: undefined }
       create_reservation: { Args: { p_name: string; p_phone: string; p_date: string; p_time: string; p_party: number; p_omakase?: number; p_notes?: string }; Returns: string }
       access_check: {

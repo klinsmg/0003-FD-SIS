@@ -19,5 +19,5 @@ export default function CtaTopo() {
   }, [caminho]);
 
   if (ehPainel(caminho) || ['/reserva', '/entregador', '/cozinha', '/login'].some(r => caminho === r || caminho.startsWith(r + '/'))) return null;
-  return <Link ref={ref} className="btn btn-p topo-cta" href="/reserva">Reservar mesa</Link>;
+  return <Link ref={ref} className="btn btn-p topo-cta" href="/reserva">Reservar uma mesa</Link>;
 }

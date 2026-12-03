@@ -87,3 +87,16 @@ test('Dev só com o e-mail em ADMIN_DEV_EMAILS (fechado sem a variável)', async
   assert.equal(ehDev('qualquer@a.com', ''), false);
   assert.equal(ehDev('qualquer@a.com', ' , '), false);
 });
+
+test('horariosDoDia: almoço + jantar, meia-noite e dia fechado', async () => {
+  const { horariosDoDia } = await import('../../lib/regras.ts');
+  const L = [{ weekday: 1, lunch_opens_at: '12:00', lunch_closes_at: '15:00', opens_at: '18:00', closes_at: '23:00', closed: false },
+    { weekday: 6, lunch_opens_at: null, lunch_closes_at: null, opens_at: '12:00', closes_at: '00:00', closed: false },
+    { weekday: 0, lunch_opens_at: null, lunch_closes_at: null, opens_at: null, closes_at: null, closed: true }];
+  const seg = horariosDoDia(L, '2030-01-07'); // segunda
+  assert.equal(seg[0], '12:00'); assert.ok(seg.includes('14:30') && !seg.includes('15:00') && !seg.includes('17:30') && seg.includes('22:30') && !seg.includes('23:00'));
+  const sab = horariosDoDia(L, '2030-01-12'); // sábado até 00h
+  assert.equal(sab.at(-1), '23:30');
+  assert.deepEqual(horariosDoDia(L, '2030-01-13'), []); // domingo fechado
+  assert.deepEqual(horariosDoDia(L, 'x'), []);
+});

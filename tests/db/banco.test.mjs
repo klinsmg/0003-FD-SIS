@@ -277,7 +277,8 @@ check(`views (${views.length}) com security_invoker = true`, views.length === 3 
 const fn = await q(`select p.proname, p.prosecdef d, coalesce(array_to_string(p.proconfig, ','), '') cfg, has_function_privilege('anon', p.oid, 'EXECUTE') a, has_function_privilege('authenticated', p.oid, 'EXECUTE') au from pg_proc p join pg_namespace s on s.oid=p.pronamespace where s.nspname='public'`);
 check('toda função SECURITY DEFINER tem search_path fixo', fn.filter(f => f.d).every(f => /search_path/.test(f.cfg)), fn.filter(f => f.d && !/search_path/.test(f.cfg)).map(f => f.proname).join());
 const defAnon = fn.filter(f => f.d && f.a).map(f => f.proname);
-check('funções SECURITY DEFINER que o anônimo executa: só is_admin', defAnon.join() === 'is_admin', defAnon.join());
+// exceção consciente: submit_contact (028) é o formulário público de contato/evento; valida tudo e limita 3 envios/hora por e-mail ou telefone
+check('funções SECURITY DEFINER que o anônimo executa: só is_admin e submit_contact', defAnon.join() === 'is_admin,submit_contact', defAnon.join());
 check('create_order e create_contact: só authenticated (não anon)', fn.filter(f => ['create_order', 'create_contact'].includes(f.proname)).every(f => f.au && !f.a));
 check('admin_set_order_amounts: só authenticated; anonymize_customer_data: ninguém', fn.find(f => f.proname === 'admin_set_order_amounts').au && !fn.find(f => f.proname === 'admin_set_order_amounts').a && !fn.find(f => f.proname === 'anonymize_customer_data').au);
 
@@ -882,6 +883,22 @@ console.log('OUE: reservas, omakases e chave das entregas');
   check('Dev liga as entregas', (await afet('update public.store_settings set delivery_enabled = true')) === 1);
   await su();
   check('chave das entregas salva', (await q('select delivery_enabled v from public.store_settings'))[0].v === true);
+}
+
+console.log('OUE: contato e eventos (visitante sem login)');
+{
+  await como('anon');
+  const env = (k, o = {}) => q('select public.submit_contact($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) v', [k, o.nome ?? 'Bia', o.fone ?? '(11) 97777-6666', o.email ?? 'bia@exemplo.com', null, null, o.data ?? null, o.tipo ?? null, o.conv ?? null, o.msg ?? null]);
+  const futuro = new Date(Date.now() + 864e5 * 30).toISOString().slice(0, 10);
+  check('visitante envia contato', !!(await env('contato', { msg: 'Olá' }))[0].v);
+  check('contato sem mensagem e e-mail inválido recusam', /invalid_contact/.test(await erro(() => env('contato'))) && /invalid_contact/.test(await erro(() => env('contato', { msg: 'x', email: 'sem-arroba' }))));
+  check('visitante envia evento', !!(await env('evento', { data: futuro, conv: 30, tipo: 'Aniversário', email: 'ev@exemplo.com', fone: '11966665555' }))[0].v);
+  check('evento: data passada e 0 convidados recusam', /invalid_contact/.test(await erro(() => env('evento', { data: '2020-01-01', conv: 10 }))) && /invalid_contact/.test(await erro(() => env('evento', { data: futuro, conv: 0 }))));
+  check('visitante NÃO lê nem insere direto', !!(await erro(() => q('select * from public.contact_requests'))) && !!(await erro(() => q(`insert into public.contact_requests (kind,name,phone,email) values ('contato','x','11999999999','a@b.co')`))));
+  for (let i = 0; i < 3; i++) await env('contato', { msg: 'spam', email: 'spam@exemplo.com', fone: '11955554444' }).catch(() => {});
+  check('limite por hora contra spam', /too_many_contacts/.test(await erro(() => env('contato', { msg: 'spam', email: 'spam@exemplo.com', fone: '11955554444' }))));
+  await su();
+  check('mensagens ficam gravadas', (await n('select count(*) n from public.contact_requests')) >= 5);
 }
 
 console.log(`\nResultado: ${ok} ok, ${f} falhas`); process.exit(f ? 1 : 0);

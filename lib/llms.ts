@@ -21,7 +21,7 @@ const horarios = info.horarios.map(([d, h]) => `${d}: ${h}`).join('; ');
 
 export const llms = () => `# ${info.nome}
 
-> Restaurante japonês de omakase em Alphaville, Barueri-SP, com o chef ${info.chef}. Três formatos: Omakase One, Original e Especial. Reserva de mesa pelo site.
+> Restaurante japonês de omakase em Alphaville, Barueri-SP, com o chef ${info.chef}. Três formatos: Omakase One, Origin e Special. Reserva de mesa pelo site.
 
 - Endereço: ${info.rua}, ${info.bairro}
 - Horários: ${horarios}

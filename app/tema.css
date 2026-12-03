@@ -1,17 +1,17 @@
-/* TEMA: OUE Sushi — cores do logo (vinho) e do site oficial (dourado). Tudo mais lê estas variáveis. */
+/* TEMA: OUE Sushi — paleta do PRD (vinho, washi, sumi, champagne). Tudo mais lê estas variáveis. */
 :root{
-  --fundo:#160507;
-  --superficie:#25090c;
-  --linha:#4a1c20;
-  --vinho:#5d0d10;
-  --primaria:#c9a96a;
-  --sobre-primaria:#2a0508; /* texto sobre o dourado */
-  --destaque:#e3c08d;
-  --creme:#ffffff;
+  --fundo:#120808;
+  --superficie:#1c0e0e;
+  --linha:#3d1a1c;
+  --vinho:#590D0F;
+  --primaria:#590D0F;
+  --sobre-primaria:#FAF2F1; /* texto sobre o vinho */
+  --destaque:#C8A15A;
+  --creme:#FAF2F1;
   --texto:#efe3e1;
-  --fundo-fundo:#0c0303;
-  --primaria-hover:#e3c08d;
-  --vinho-fundo:#2a0508;
+  --fundo-fundo:#0b0505;
+  --primaria-hover:#8E1B20;
+  --vinho-fundo:#2b0809;
   --texto-fraco:#d4b3b6;
   --texto-suave:#bd9a9d;
   --texto-mudo:#9d7c7f;
@@ -26,8 +26,10 @@
   --fonte-titulo:var(--f-titulo),system-ui,sans-serif;
   --fonte-script:var(--f-script),Georgia,serif;
   --fonte-corpo:var(--f-corpo),system-ui,sans-serif;
-  --raio:12px;
+  --raio:4px;
   --header-h:76px;
   --sombra:#000;
   --branco:#fff;
+  --vermelho-profundo:#5F0F12;
+  --vermelho-vivo:#8E1B20;
 }

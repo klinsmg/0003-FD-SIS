@@ -2,6 +2,7 @@
 // Slots de imagem em public/img/oue/<chave>.webp: trocou uma foto? Substitua o arquivo e atualize o texto aqui.
 export const ALT = {
   logo: 'Logotipo do OUE Sushi',
+  chef: 'Retrato do chef Anderson Haruo Yamaguchi, de dólmã branco e braços cruzados',
   salao: 'Salão do OUE Sushi com mesas redondas, poltronas vermelhas e escultura de Buda ao fundo',
   letreiro: 'Salão do OUE Sushi e letreiro OUE iluminado em vermelho',
   ebi: 'Camarões empanados ao molho sweet chili',
