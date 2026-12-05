@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { BlocoReserva } from '@/components/Secoes';
 import { chef } from '@/lib/conteudo';
 import { ALT, foto } from '@/lib/alt';
@@ -13,9 +12,11 @@ export default function Chef() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(migalhaLd('Chef Haruo', '/chef-haruo')) }} />
       <section className="chef-hero wrap" aria-labelledby="ch-t">
         <div className="chef-hero-txt">
-          <p className="script">{chef.nome}</p>
+          <p className="script">{chef.exibicao}</p>
           <h1 id="ch-t">A mão por trás de cada <em>experiência.</em></h1>
-          <Link className="btn btn-p" href="/reserva">Reservar uma noite com o Chef Haruo</Link>
+          <blockquote className="chef-frase">{chef.frase}</blockquote>
+          {chef.descricao.map(t => <p key={t} className="chef-resumo">{t}</p>)}
+          <ul className="selos">{chef.selos.map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <div className="chef-hero-img"><Image src={foto('chef')} alt={ALT.chef} width={800} height={800} sizes="(min-width:900px) 44vw, 92vw" priority /></div>
       </section>
@@ -44,7 +45,7 @@ export default function Chef() {
       </section>
 
       <section className="citacao" aria-label="Filosofia do chef">
-        <div className="wrap"><blockquote data-reveal>“{chef.citacao}”<footer>{chef.nome}</footer></blockquote></div>
+        <div className="wrap"><blockquote data-reveal>“{chef.citacao}”<footer>{chef.exibicao}</footer></blockquote></div>
       </section>
 
       <BlocoReserva titulo="Viva a experiência conduzida pelo Chef Haruo." />

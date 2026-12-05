@@ -55,7 +55,7 @@ const c: NextConfig = {
     remotePatterns: [],
     localPatterns: [{ pathname: '/img/**', search: '' }],
     // Poucas variações de tamanho: limita o custo de quem tentar encher o cache de imagens.
-    deviceSizes: [640, 828, 1080, 1366, 1920],
+    deviceSizes: [640, 828, 1080, 1366, 1920, 2560],
     imageSizes: [128, 256, 384],
     minimumCacheTTL: 604800,
     dangerouslyAllowSVG: false,

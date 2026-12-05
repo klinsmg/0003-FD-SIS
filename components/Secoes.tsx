@@ -8,10 +8,10 @@ import { wa } from '@/lib/info';
 const reais = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 // Fundo de hero: imagem sempre (fallback e celular); o vídeo só entra quando houver arquivo (lib/conteudo.ts > videos) e nunca no celular.
-export function Cinema({ img, video, prioridade = false }: { img: keyof typeof ALT; video?: string | null; prioridade?: boolean }) {
+export function Cinema({ img, video, prioridade = false, qualidade = 85 }: { img: keyof typeof ALT; video?: string | null; prioridade?: boolean; qualidade?: number }) {
   return (
     <div className="cinema">
-      <Image src={foto(img)} alt={ALT[img]} fill sizes="100vw" quality={85} priority={prioridade} />
+      <Image src={foto(img)} alt={ALT[img]} fill sizes="100vw" quality={qualidade} priority={prioridade} />
       {video && <video className="cinema-v" autoPlay muted loop playsInline preload="none" poster={foto(img)} aria-hidden="true"><source src={video} /></video>}
       <div className="cinema-veu" />
     </div>

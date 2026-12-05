@@ -22,16 +22,25 @@ export const autoridade = ['Mais de 30 anos de alta gastronomia', 'Duas estrelas
 
 export const chef = {
   nome: 'Chef Anderson Haruo Yamaguchi',
+  exibicao: 'Chef Haruo Yamaguchi',
+  frase: 'Um corte limpo não se aprende. Repete-se, até virar silêncio.',
+  curto: 'Entrou numa cozinha aos 13 anos e nunca mais largou o ofício. Aprendeu na Itália, lapidou a tradição japonesa, ensinou na Le Cordon Bleu e conquistou duas estrelas Michelin. Hoje, conduz cada noite no OUE: você confia, ele surpreende.',
+  descricao: [
+    'Antes de ser referência, foi aprendiz. Aos 13 anos entrou numa cozinha e descobriu ali o que o acompanharia por mais de três décadas: o ofício não perdoa pressa, e só entrega quem repete com humildade. Faltaram recursos, sobrou disciplina. Aos 15, o 3º lugar em um concurso gastronômico mostrou que a mão já era dele.',
+    'Foram cerca de quatro anos na Itália, onde ganhou repertório e rigor, e depois a tradição japonesa, onde aprendeu que o essencial mora no detalhe: o ponto do arroz, o tempo do peixe, a precisão de um único corte. O reconhecimento veio em sequência. Em 2004, a Veja o apontou como responsável pela melhor comida japonesa do país. Em 2007, virou referência em sushi para o guia italiano Gambero Rosso. Em 2015 e 2016, recebeu a primeira e a segunda estrela Michelin.',
+    'Também ensinou: foi professor convidado de gastronomia japonesa na Le Cordon Bleu. De volta ao Brasil, assinou projetos autorais, como o AHY Prime Sushi, no hotel W São Paulo, e hoje conduz o OUE Sushi com o conceito Omakase Unlimited Experience: você confia a noite ao chef, e ele transforma cada peça em um instante para lembrar.',
+  ],
+  selos: ['2 estrelas Michelin', 'Gambero Rosso', 'Destaque Veja', 'Le Cordon Bleu'],
   resumo: 'Há mais de três décadas na alta gastronomia, o chef Anderson Haruo une técnica japonesa, rigor e sensibilidade. Foi professor convidado de gastronomia japonesa na Le Cordon Bleu e conduz o conceito Omakase Unlimited Experience no OUE Sushi.',
   destaques: ['Le Cordon Bleu', 'Estrelas Michelin', 'Gambero Rosso', 'Veja'],
   historia: [
-    ['Aos 13 anos', 'Começou na gastronomia ainda adolescente, trabalhando para aprender o ofício desde cedo.'],
-    ['Desafios', 'Superou dificuldades financeiras e profissionais sem abrir mão da busca pela excelência.'],
-    ['Aos 15 anos', 'Conquistou o 3º lugar em um concurso gastronômico, o primeiro sinal do talento que viria.'],
-    ['Itália', 'Viveu cerca de quatro anos na Itália, ampliando a formação e o olhar internacional.'],
-    ['Técnica japonesa', 'Aperfeiçoou-se na tradição japonesa, com atenção ao detalhe de cada gesto.'],
-    ['Le Cordon Bleu', 'Atuou como professor convidado de gastronomia japonesa na Le Cordon Bleu.'],
-    ['De volta ao Brasil', 'Retornou para criar projetos autorais, entre eles o AHY Prime Sushi, no hotel W São Paulo, e o OUE Sushi.'],
+    ['Aos 13 anos', 'Entrou na cozinha ainda menino. Cedo entendeu que talento se constrói no balcão, com repetição e humildade.'],
+    ['Os desafios', 'Faltou dinheiro, faltou atalho. Não faltou disciplina. Cada obstáculo apertou o padrão em vez de baixá-lo.'],
+    ['Aos 15 anos', 'O 3º lugar em um concurso gastronômico foi o primeiro sinal de que aquele jovem tinha mão.'],
+    ['Itália', 'Cerca de quatro anos na Itália lhe deram repertório, rigor e um olhar sem fronteiras.'],
+    ['Técnica japonesa', 'Voltou-se à tradição japonesa, onde o detalhe é a regra: a faca, o arroz, o tempo do peixe.'],
+    ['Le Cordon Bleu', 'Passou adiante o que aprendeu, como professor convidado de gastronomia japonesa na Le Cordon Bleu.'],
+    ['De volta ao Brasil', 'Trouxe tudo para casa e criou projetos autorais: o AHY Prime Sushi, no hotel W São Paulo, e o OUE Sushi.'],
   ] as [string, string][],
   tecnicas: [
     ['Ikejime', 'O abate que preserva a textura e o sabor do peixe.'],

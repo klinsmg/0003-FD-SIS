@@ -213,3 +213,137 @@ footer{background:var(--fundo-fundo)}
 
 /* ===== foco e movimento ===== */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Home enxuta: faixa dourada e frase única */
+.faixa-ouro{list-style:none;margin:0;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 40px;background:linear-gradient(90deg,#8a6a2b,#e6c775 50%,#8a6a2b);color:#1a0c0c;font:italic 500 clamp(17px,2vw,22px) var(--fonte-titulo)}
+.faixa-ouro li+li::before{content:"✦";margin-right:40px;font-size:.6em;vertical-align:middle}
+@media(max-width:700px){.faixa-ouro{gap:4px 22px}.faixa-ouro li+li::before{margin-right:22px}}
+.frase{text-align:center;padding-block:clamp(72px,14vw,160px)}
+.frase h2{font-size:clamp(34px,6vw,76px);margin:0}
+.frase em{color:var(--destaque);font-style:italic}
+.hx-hero h1{font-size:clamp(56px,10vw,128px);line-height:1}
+.hx-hero .lead{letter-spacing:.08em}
+/* Hero da Home: imagem cobre a tela inteira (sem scroll para ver o enquadramento) */
+.hx-hero-cheia{height:100svh;margin-top:calc(var(--header-h)*-1);padding-top:var(--header-h)}
+.hx-hero .cinema img{object-position:62% 50%}
+.hx-hero .cinema-veu{background:linear-gradient(90deg,color-mix(in srgb,var(--fundo) 78%,transparent) 0%,color-mix(in srgb,var(--fundo) 25%,transparent) 55%,transparent 100%),linear-gradient(0deg,color-mix(in srgb,var(--fundo) 70%,transparent),transparent 30%)}
+/* Faixa do cabeçalho com cor própria (vinho escuro translúcido, igual no topo e ao rolar) */
+body:has(.hx-hero-cheia) .topo-wrap{background:linear-gradient(180deg,#2a0b0ee6,#1d080bd9);backdrop-filter:blur(10px);border-bottom:1px solid #d6283940;box-shadow:0 8px 30px -14px #000}
+.hx-logo{width:clamp(150px,18vw,240px);height:auto;filter:drop-shadow(0 6px 28px #000a)}
+.hx-hero h1{margin-bottom:22px}
+/* logo do cabeçalho: na Home só entra quando a logo da hero sai da tela (mesmo fade do CTA; mantém o espaço, o menu não pula) */
+.marca{transition:opacity .4s ease,transform .4s ease,visibility 0s}
+body:has([data-logo-hero]) .marca:not(.fora){opacity:0;visibility:hidden;transform:translateY(-10px) scale(.94);pointer-events:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+@media(prefers-reduced-motion:reduce){.marca,body:has([data-logo-hero]) .marca:not(.fora){transition:opacity .2s linear,visibility 0s linear .2s;transform:none}}
+/* telas baixas (notebook): o conteúdo do hero escala pela altura e nunca passa da tela */
+.hx-hero-cheia{min-height:0;padding-block:calc(var(--header-h) + 8px) 24px}
+.hx-hero-cheia .hx-logo{width:clamp(96px,min(18vw,26svh),240px)}
+.hx-hero-cheia h1{margin-bottom:clamp(10px,2.4svh,22px)}
+.hx-hero-cheia .btn{padding-block:clamp(10px,1.8svh,16px)}
+
+/* ===== Hero centralizada: logo maior, frase em serifa espaçada (combina com a logo), CTAs lado a lado ===== */
+.hx-hero-cheia{align-items:center;justify-content:flex-start;text-align:left}
+.hx-hero-cheia .hx-hero-txt{display:flex;flex-direction:column;align-items:flex-start}
+.hx-hero-cheia .hx-hero-txt>*{max-width:100%}
+.hx-hero-cheia .hx-logo{width:clamp(150px,min(30vw,38svh),360px)}
+.hx-hero-cheia .lead{font:500 clamp(14px,1.45vw,19px)/1.5 var(--f-frase),var(--fonte-titulo),serif;text-transform:uppercase;letter-spacing:.34em;margin:0 0 clamp(18px,3.4svh,32px);color:var(--creme)}
+.hx-hero-cheia .hx-hero-txt>div{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:14px;margin-top:0}
+.hx-hero-cheia .btn{min-width:min(230px,100%)}
+@media(max-width:560px){.hx-hero-cheia .lead{letter-spacing:.2em}}
+
+/* ===== Cabeçalho: menu ao centro, CTA e conta à direita ===== */
+@media(min-width:900px){.desk{position:absolute;left:50%;transform:translateX(-50%);margin:0}.topo-cta{margin-left:auto}.topo-cta~.topo-conta,.topo-conta{margin-left:0}}
+
+/* Animação de destaque: chuva de pétalas de sakura (components/Petalas.tsx). Aqui só a cor do hover. */
+
+.hx-hero-cheia .hx-hero-txt{width:min(1180px,100% - 40px);margin-inline:auto}
+.hx-hero-cheia .lead{max-width:none}
+.hx-hero-cheia .hx-logo{width:clamp(140px,min(26vw,34svh),320px)}
+
+.hx-hero-cheia .btn{min-width:min(230px,calc(100vw - 40px))}
+/* Hover: transições curtas com ease-out, sem mover/redimensionar o elemento (pesquisa de micro-interações) */
+.btn{transition:background-color .22s cubic-bezier(.2,.7,.3,1),border-color .22s cubic-bezier(.2,.7,.3,1),color .22s cubic-bezier(.2,.7,.3,1)}
+.desk a{transition:color .22s cubic-bezier(.2,.7,.3,1)}
+
+/* Cor de preenchimento do hover: brasa/vinho do salão (vermelho profundo -> escarlate), igual no menu e nos botões */
+:root{--hover-fill:linear-gradient(135deg,#6e0f18 0%,#a3202b 100%)}
+.desk a{border-radius:2px;background:linear-gradient(135deg,#6e0f1800,#a3202b00);transition:background-color .22s cubic-bezier(.2,.7,.3,1),color .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s cubic-bezier(.2,.7,.3,1)}
+.desk a:hover,.desk a:focus-visible{background:var(--hover-fill);color:var(--creme);box-shadow:0 0 0 1px #d6283966,0 6px 22px -8px #a3202b}
+.btn-p:hover,.btn-p:focus-visible{background:var(--hover-fill);border-color:#e0405a}
+.btn-o:hover,.btn-o:focus-visible{background:var(--hover-fill);color:var(--creme);border-color:#e0405a}
+
+/* CTAs já preenchidos: principal em degradê vinho/escarlate, secundário em vermelho mais suave (rosé-vinho) */
+.btn-p{background:var(--hover-fill);border-color:#c0303c;color:var(--creme)}
+.btn-p:hover,.btn-p:focus-visible{background:linear-gradient(135deg,#8e1b20,#cf3442);border-color:#f0627a}
+.btn-o{background:linear-gradient(135deg,#a84e59,#7e353f);border-color:#d98891;color:var(--creme)}
+.btn-o:hover,.btn-o:focus-visible{background:var(--hover-fill);color:var(--creme);border-color:#f0627a}
+
+/* ===== área do chef: moldura (filete dourado externo, filete creme interno, sombra vinho, selo hanko) ===== */
+.chef-foto,.chef-hero-img{position:relative;border:0;padding:0;isolation:isolate;margin-block:14px}
+.chef-foto img,.chef-hero-img img{display:block;outline:1px solid #faf2f1aa;outline-offset:-12px;box-shadow:0 32px 60px -26px #000,0 0 80px -24px #a3202bb3}
+.chef-foto::before,.chef-hero-img::before{content:"";position:absolute;inset:-14px;border:1px solid #c8a15a8c;pointer-events:none;z-index:-1}
+.chef-foto::after,.chef-hero-img::after{content:"鮨";position:absolute;right:-16px;bottom:-22px;width:56px;height:56px;display:grid;place-items:center;background:linear-gradient(135deg,#b3202c,#8e1b20);color:var(--creme);font:700 30px/1 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;border:1px solid #d62839;border-radius:3px;transform:rotate(-4deg);box-shadow:0 10px 24px -8px #000}
+.chef-frase{margin:0 0 20px;padding-left:18px;border-left:2px solid #c0303c;font:italic 500 clamp(20px,2.1vw,28px)/1.35 var(--f-frase),var(--fonte-titulo),serif;color:var(--creme)}
+.chef-resumo{max-width:52ch;margin:0 0 28px;color:var(--texto)}
+
+/* ===== Home: omakases em foco (Special ao centro, maior; One à esquerda; Origin à direita), tudo numa tela ===== */
+.omk-tela{min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(12px,2.4svh,36px);--of-h:min(760px,calc(100svh - var(--header-h) - clamp(120px,18svh,170px)))}
+.omk-tela .sec-cab{margin-bottom:clamp(10px,2svh,26px)}
+.omk-tela .sec-cab h2{font-size:clamp(24px,4.4svh,44px);line-height:1.1}
+.of{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(6px,1.2vw,18px);height:var(--of-h)}
+.of-card{position:relative;flex:1 1 0;min-width:0;height:90%;overflow:hidden;border:1px solid var(--linha);border-radius:2px;background:var(--vinho-fundo);transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),height .55s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s}
+.of-card.on{flex-grow:1.9;height:100%;border-color:var(--destaque);box-shadow:0 0 0 1px color-mix(in srgb,var(--destaque) 35%,transparent),0 30px 60px -30px color-mix(in srgb,var(--destaque) 45%,transparent)}
+.of-card img{object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s;filter:brightness(.72) saturate(.95)}
+.of-card.on img{transform:scale(1.04);filter:none}
+.of-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#14060ae6 100%);pointer-events:none}
+.of-sel{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
+.of-card.on .of-sel{display:none}
+.of-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(10px,1.4vw,24px);display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.of-rot{font:500 9px var(--fonte-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--destaque)}
+.of-txt h3{margin:2px 0 4px;font-size:clamp(18px,4.8vw,32px);line-height:1}
+.of-preco{margin:0;font:400 clamp(14px,3.8vw,24px) var(--fonte-titulo);color:var(--destaque);white-space:nowrap}
+.of-preco small{display:none;font:400 11px var(--fonte-corpo);color:var(--texto-suave)}
+.of-mais{display:none;width:100%;margin-top:10px}
+.of-card.on .of-mais{display:block;animation:of-in .5s .25s both}
+.of-card.on .of-preco small{display:inline}
+.of-curta{margin:0 0 6px;font-size:14px;line-height:1.4;color:var(--texto)}
+.of-mais ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px}
+.of-mais li{position:relative;padding-left:14px;font-size:clamp(11.5px,3vw,14px);line-height:1.3;color:var(--creme)}
+.of-mais li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--destaque)}
+.of-mais li:nth-child(n+4){display:none}
+.of-mais .btn{padding:9px 14px;font-size:11px;letter-spacing:.1em;min-height:0;white-space:nowrap}
+.of-selo{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;border:1px solid var(--destaque);color:var(--destaque);font:500 9px var(--fonte-corpo);letter-spacing:.18em;text-transform:uppercase;background:#14060acc}
+@keyframes of-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.of-rot{font-size:11px}.of-curta{display:block}.of-mais li{font-size:14px}.of-mais .btn{font-size:13px;padding:12px 22px}}
+@media(max-width:699px){.of-curta{display:none}}
+@media(max-width:380px){.of-card.on{flex-grow:2.1}.of-mais .btn{padding:8px 10px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.of-card,.of-card img{transition:none}.of-card.on .of-mais{animation:none}}
+.of-card:not(.on) .of-selo{display:none}
+@media(max-width:380px){.topo-cta{padding-inline:12px;font-size:12px;letter-spacing:.06em}}
+@media(min-width:900px){.of-card.on{flex-grow:1.45}}
+.of-dica{margin:8px 0 0;font:400 clamp(12px,1.9svh,14px) var(--fonte-corpo);color:var(--texto-suave);letter-spacing:.04em;display:flex;justify-content:center;align-items:center;gap:8px}
+.of-dica::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--destaque);animation:of-pulso 1.8s ease-in-out infinite}
+.of-dica .t{display:inline}.of-dica .m{display:none}
+@media(hover:hover){.of-dica .t{display:none}.of-dica .m{display:inline}}
+@keyframes of-pulso{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.of-dica::before{animation:none}}
+.omk-tela{height:calc(100svh - var(--header-h));min-height:0}
+.omk-tela .of{flex:1;min-height:0;height:auto;max-height:760px;width:100%}
+
+/* ajuste: texto nítido sobre a foto e transição mais suave entre os cards */
+.of-card{transition:flex-grow 1s cubic-bezier(.65,0,.35,1),height 1s cubic-bezier(.65,0,.35,1),border-color .6s,box-shadow .8s}
+.of-card img{transition:transform 1.2s cubic-bezier(.65,0,.35,1),filter .8s ease;filter:brightness(.82) saturate(.95)}
+.of-card::after{background:linear-gradient(180deg,transparent 28%,#14060a99 58%,#14060af2 100%)}
+.of-txt{text-shadow:0 1px 3px #000c,0 2px 16px #000b}
+.of-rot{color:#e6c382;font-weight:600}
+.of-txt h3{color:#fff}
+.of-preco{color:#f0cf8e}
+.of-curta,.of-mais li{color:#fff;font-weight:500}
+.of-mais{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows 1s cubic-bezier(.65,0,.35,1),opacity .5s ease,margin-top 1s cubic-bezier(.65,0,.35,1)}
+.of-mais>div{overflow:hidden;min-height:0}
+.of-card.on .of-mais{display:grid;grid-template-rows:1fr;opacity:1;margin-top:10px;animation:none;transition:grid-template-rows 1s cubic-bezier(.65,0,.35,1),opacity .7s .35s ease,margin-top 1s cubic-bezier(.65,0,.35,1)}
+@media(prefers-reduced-motion:reduce){.of-card,.of-card img,.of-mais,.of-card.on .of-mais{transition:none}}
+
+/* regra: a seção de omakases ocupa exatamente a janela (abaixo do cabeçalho) e "gruda" nela ao rolar, sem precisar de scroll para ver tudo */
+html:has(.omk-tela){scroll-snap-type:y proximity}
+.omk-tela{height:calc(100svh - var(--header-h) - 12px);scroll-margin-top:0;scroll-snap-align:start;box-sizing:border-box}

@@ -1,5 +1,7 @@
+import Petalas from '@/components/Petalas';
+import Faca from '@/components/Faca';
 import type { Metadata, Viewport } from 'next';
-import { EB_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond, EB_Garamond, Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SemRodape from '@/components/SemRodape';
@@ -15,6 +17,7 @@ import './oue.css';
 
 const titulo = EB_Garamond({ weight: ['400'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--f-titulo', display: 'swap' });
 const script = EB_Garamond({ weight: '400', style: 'italic', subsets: ['latin'], variable: '--f-script', display: 'swap' });
+const frase = Cormorant_Garamond({ weight: ['500'], subsets: ['latin'], variable: '--f-frase', display: 'swap' });
 const corpo = Inter({ subsets: ['latin'], variable: '--f-corpo', display: 'swap' });
 
 const desc = 'OUE Sushi em Alphaville, Barueri: omakase com o chef Anderson Haruo, nos formatos One, Origin e Special. Reserve sua mesa pelo site.';
@@ -38,13 +41,15 @@ export const viewport: Viewport = { themeColor: '#120808' };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = restauranteLd(await linhasHorario());
   return (
-    <html lang="pt-BR" className={`${titulo.variable} ${script.variable} ${corpo.variable}`}>
+    <html lang="pt-BR" className={`${titulo.variable} ${script.variable} ${corpo.variable} ${frase.variable}`}>
       <body>
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <Header />
         <div id="conteudo" tabIndex={-1}>{children}</div>
         <SemRodape><Footer /></SemRodape>
         <Lazy />
+        <Petalas />
+        <Faca />
         <Analytics />
         <SpeedInsights />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(ld) }} />
