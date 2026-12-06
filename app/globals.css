@@ -542,10 +542,6 @@ body:has(.cookies:not([style*="none"])) .barra-pedido{bottom:112px}
 .ent-fim{opacity:1;transform:none}
 .subs button,.lat-subs button,.lateral button,.faixa-cats a,.faixa-cats button{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 @media(prefers-reduced-motion:reduce){.ent{transition:none}.ent-ini{opacity:1;transform:none}}
-/* entrada suave ao trocar de página/seção principal */
-@keyframes pagein{from{transform:translateY(10px)}to{transform:none}}
-main{animation:pagein .5s cubic-bezier(.22,1,.36,1) backwards}
-@media(prefers-reduced-motion:reduce){main{animation:none}}
 
 /* vídeos: a seção inteira (título + 3 vídeos) cabe na tela, sem rolar */
 .sec-vid{--gap:32px;--disp:calc(100svh - var(--header-h) - 150px);height:calc(100svh - var(--header-h));min-height:400px;display:flex;flex-direction:column;justify-content:center;margin:0 auto;padding:16px 0}

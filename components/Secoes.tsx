@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import VideoFundo from './VideoFundo';
 import type { Omakase } from '@/lib/conteudo';
 import { bebidas, depoimentos } from '@/lib/conteudo';
 import { ALT, foto } from '@/lib/alt';
@@ -12,7 +13,7 @@ export function Cinema({ img, video, prioridade = false, qualidade = 85 }: { img
   return (
     <div className="cinema">
       <Image src={foto(img)} alt={ALT[img]} fill sizes="100vw" quality={qualidade} priority={prioridade} />
-      {video && <video className="cinema-v" autoPlay muted loop playsInline preload="none" poster={foto(img)} aria-hidden="true"><source src={video} /></video>}
+      {video && <VideoFundo src={video} poster={foto(img)} />}
       <div className="cinema-veu" />
     </div>
   );

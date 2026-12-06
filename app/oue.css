@@ -46,8 +46,6 @@ h1 em,h2 em{font-style:italic;color:var(--destaque)}
 .hx-hero-logo{width:72px;height:72px;margin-bottom:28px;border:1px solid var(--destaque)}
 .hx-hero .lead{font-size:clamp(18px,2vw,22px);max-width:36ch;color:var(--creme);text-shadow:0 2px 20px var(--fundo)}
 .hx-hero h1{text-shadow:0 2px 28px var(--fundo)}
-@media(prefers-reduced-motion:no-preference){.hx-hero-txt>*{animation:entra 1.2s cubic-bezier(.22,1,.36,1) both}.hx-hero-txt>*:nth-child(2){animation-delay:.12s}.hx-hero-txt>*:nth-child(3){animation-delay:.24s}.hx-hero-txt>*:nth-child(4){animation-delay:.36s}}
-@keyframes entra{from{opacity:0;transform:translateY(18px)}}
 
 /* ===== faixa de autoridade ===== */
 .faixa-aut{list-style:none;margin:0;padding:22px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;border-block:1px solid var(--linha);background:var(--fundo-fundo);font:italic 400 clamp(17px,2vw,21px) var(--fonte-titulo);color:var(--destaque);text-align:center}
@@ -347,3 +345,7 @@ body:has([data-logo-hero]) .marca:not(.fora){opacity:0;visibility:hidden;transfo
 /* regra: a seção de omakases ocupa exatamente a janela (abaixo do cabeçalho) e "gruda" nela ao rolar, sem precisar de scroll para ver tudo */
 html:has(.omk-tela){scroll-snap-type:y proximity}
 .omk-tela{height:calc(100svh - var(--header-h) - 12px);scroll-margin-top:0;scroll-snap-align:start;box-sizing:border-box}
+
+/* texto de apoio da hero (abaixo da logo): é escrito da esquerda para a direita ao abrir o site */
+@media(prefers-reduced-motion:no-preference){.hx-hero-cheia .lead{animation:escreve 1.8s steps(34,end) .3s backwards}}
+@keyframes escreve{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px -40px -20px 0)}}

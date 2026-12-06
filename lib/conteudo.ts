@@ -4,7 +4,7 @@ import type { Horario } from '@/lib/regras';
 
 // ===== vídeos: slots reservados. Para ligar, ponha o arquivo em public/video/ e informe o caminho (ex.: '/video/hero.mp4').
 // Enquanto for null, a página mostra só a imagem de fallback. Em celular o vídeo nunca carrega (só a imagem).
-export const videos = { hero: null as string | null, experiencia: null as string | null };
+export const videos = { hero: "/video/hero.mp4" as string | null, experiencia: null as string | null };
 
 export type Omakase = { id: number; slug: 'one' | 'origin' | 'special'; nome: string; img: 'vieira' | 'sashimi' | 'torre'; curta: string; descricao: string; diferenciais: string[]; preco: number; destaque?: boolean };
 // id 1, 2 e 3 = linhas da tabela omakases no banco (a reserva grava esse id). Nome, descrição e itens vêm daqui; o preço

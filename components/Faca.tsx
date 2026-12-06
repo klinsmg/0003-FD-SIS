@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 // CTA do chef ([data-faca]): uma série de golpes rápidos (katana) fatia o botão, os cacos
 // se separam, caem e somem. Ao tirar o mouse, voltam do ar e o botão se regenera.
 type P = [number, number];
-type E = { t: number[]; layer: HTMLElement; anims: Animation[] };
+type E = { t: number[]; layer: HTMLElement; anims: Animation[]; flut: Animation[] };
 
 // divide um polígono convexo pela reta (ponto p, direção d)
 const corta = (poly: P[], p: P, d: P): P[][] => {
@@ -29,7 +29,7 @@ export default function Faca() {
     const limpa = (el: Element) => {
       const s = est.get(el);
       if (!s) return;
-      s.t.forEach(clearTimeout); s.anims.forEach(a => a.cancel()); s.layer.remove();
+      s.t.forEach(clearTimeout); s.anims.concat(s.flut).forEach(a => a.cancel()); s.layer.remove();
       (el as HTMLElement).style.opacity = '';
       est.delete(el);
     };
@@ -42,7 +42,7 @@ export default function Faca() {
       layer.setAttribute('aria-hidden', 'true');
       layer.style.cssText = `position:absolute;left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${W}px;height:${H}px;z-index:90;pointer-events:none`;
       document.body.append(layer);
-      const s: E = { t: [], layer, anims: [] };
+      const s: E = { t: [], layer, anims: [], flut: [] };
       est.set(el, s);
 
       // 4 cortes em ângulos variados, todos passando perto do centro
@@ -69,8 +69,8 @@ export default function Faca() {
         polys.forEach(poly => {
           const cx = poly.reduce((t, q) => t + q[0], 0) / poly.length, cy = poly.reduce((t, q) => t + q[1], 0) / poly.length;
           const vx = cx - W / 2, vy = cy - H / 2, n = Math.hypot(vx, vy) || 1;
-          const dx = vx / n * rnd(14, 34) + rnd(-10, 10), dy = vy / n * rnd(8, 20);
-          const queda = rnd(70, 150), rot = rnd(-48, 48);
+          const dx = vx / n * rnd(9, 18) + rnd(-4, 4), dy = vy / n * rnd(6, 12) + rnd(-3, 3);
+          const rot = rnd(-6, 6);
           const k = el.cloneNode(true) as HTMLElement;
           ['href', 'id', 'data-faca'].forEach(x => k.removeAttribute(x));
           k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
@@ -79,10 +79,13 @@ export default function Faca() {
             `clip-path:polygon(${poly.map(q => `${q[0]}px ${q[1]}px`).join(',')});transform-origin:${cx}px ${cy}px`;
           layer.append(k);
           s.anims.push(k.animate([
-            { transform: 'none', opacity: 1 },
-            { transform: `translate(${dx * .2}px,${dy * .2}px) rotate(${rot * .08}deg)`, opacity: 1, offset: .16, easing: 'cubic-bezier(.4,0,.8,.6)' },
-            { transform: `translate(${dx}px,${dy + queda}px) rotate(${rot}deg)`, opacity: 0 },
-          ], { duration: rnd(900, 1150), delay: rnd(0, 70), easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' }));
+            { transform: 'none' },
+            { transform: `translate(${dx * .2}px,${dy * .2}px) rotate(${rot * .08}deg)`, offset: .16, easing: 'cubic-bezier(.4,0,.8,.6)' },
+            { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg)` },
+          ], { duration: rnd(700, 900), delay: rnd(0, 70), easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' }));
+          // depois de separados, os cacos vagam ao redor sem perder a leitura
+          s.flut.push(k.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${rnd(-6, 6)}px ${rnd(-6, 6)}px`, rotate: `${rnd(-4, 4)}deg` }],
+            { duration: rnd(1800, 3000), delay: 900, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out', fill: 'backwards' }));
         });
         el.style.opacity = '0';
       }, cortes.length * GOLPE + 40));
@@ -94,6 +97,7 @@ export default function Faca() {
       s.t.forEach(clearTimeout);
       if (!s.anims.length) { setTimeout(() => s.layer.remove(), 320); est.delete(el); return; } // saiu antes de quebrar
       // regeneração: os cacos voltam, remontam e o botão acende de leve
+      s.flut.forEach(a => a.cancel());
       s.anims.forEach(a => { a.playbackRate = -1.5; a.play(); });
       Promise.all(s.anims.map(a => a.finished)).then(() => {
         if (est.get(el) !== s) return;
