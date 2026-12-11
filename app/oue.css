@@ -209,7 +209,7 @@ footer{background:var(--fundo-fundo)}
 .nav2{text-transform:none;font-weight:400}
 
 /* ===== foco e movimento ===== */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Home enxuta: faixa dourada e frase única */
 .faixa-ouro{list-style:none;margin:0;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 40px;background:linear-gradient(90deg,#8a6a2b,#e6c775 50%,#8a6a2b);color:#1a0c0c;font:italic 500 clamp(17px,2vw,22px) var(--fonte-titulo)}
@@ -314,7 +314,7 @@ body:has([data-logo-hero]) .marca:not(.fora){opacity:0;visibility:hidden;transfo
 @media(min-width:700px){.of-rot{font-size:11px}.of-curta{display:block}.of-mais li{font-size:14px}.of-mais .btn{font-size:13px;padding:12px 22px}}
 @media(max-width:699px){.of-curta{display:none}}
 @media(max-width:380px){.of-card.on{flex-grow:2.1}.of-mais .btn{padding:8px 10px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){.of-card,.of-card img{transition:none}.of-card.on .of-mais{animation:none}}
+
 .of-card:not(.on) .of-selo{display:block}
 @media(max-width:380px){.topo-cta{padding-inline:12px;font-size:12px;letter-spacing:.06em}}
 @media(min-width:900px){.of-card.on{flex-grow:1.45}}
@@ -323,7 +323,7 @@ body:has([data-logo-hero]) .marca:not(.fora){opacity:0;visibility:hidden;transfo
 .of-dica .t{display:inline}.of-dica .m{display:block}
 @media(hover:hover){.of-dica .t{display:none}.of-dica .m{display:inline}}
 @keyframes of-pulso{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.of-dica::before{animation:none}}
+
 .omk-tela{height:calc(100svh - var(--header-h));min-height:0}
 .omk-tela .of{flex:1;min-height:0;height:auto;max-height:760px;width:100%}
 
@@ -339,12 +339,12 @@ body:has([data-logo-hero]) .marca:not(.fora){opacity:0;visibility:hidden;transfo
 .of-mais{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows 1s cubic-bezier(.65,0,.35,1),opacity .5s ease,margin-top 1s cubic-bezier(.65,0,.35,1)}
 .of-mais>div{overflow:hidden;min-height:0}
 .of-card.on .of-mais{display:grid;grid-template-rows:1fr;opacity:1;margin-top:10px;animation:none;transition:grid-template-rows 1s cubic-bezier(.65,0,.35,1),opacity .7s .35s ease,margin-top 1s cubic-bezier(.65,0,.35,1)}
-@media(prefers-reduced-motion:reduce){.of-card,.of-card img,.of-mais,.of-card.on .of-mais{transition:none}}
+
 
 /* regra: a seção de omakases ocupa exatamente a janela (abaixo do cabeçalho) e "gruda" nela ao rolar, sem precisar de scroll para ver tudo */
 html:has(.omk-tela){scroll-snap-type:y proximity}
 .omk-tela{height:calc(100svh - var(--header-h) - 12px);scroll-margin-top:0;scroll-snap-align:start;box-sizing:border-box}
 
 /* texto de apoio da hero (abaixo da logo): é escrito da esquerda para a direita ao abrir o site */
-@media(prefers-reduced-motion:no-preference){.hx-hero-cheia .lead{animation:escreve 1.8s steps(34,end) .3s backwards}}
+.hx-hero-cheia .lead{animation:escreve 1.8s steps(34,end) .3s backwards}
 @keyframes escreve{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px -40px -20px 0)}}

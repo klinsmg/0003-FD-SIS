@@ -23,7 +23,7 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 export default function Faca() {
   useEffect(() => {
-    if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (!matchMedia('(hover:hover)').matches) return;
     const est = new Map<Element, E>();
 
     const limpa = (el: Element) => {

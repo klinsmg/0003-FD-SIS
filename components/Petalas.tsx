@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 //  - a velocidade vertical tende a uma velocidade terminal (cai devagar, não acelera como pedra);
 //  - 3 camadas de profundidade: perto (maior, rápida, nítida), meio, longe (menor, lenta, translúcida e levemente desfocada);
 //  - pétala com entalhe na ponta, em 3 tons de vermelho/rosa. Sai do ar em fade gradual.
-// Só em ponteiro com hover (mouse); respeita "reduzir movimento".
+// Só em ponteiro com hover (mouse); roda mesmo com "reduzir movimento" (pedido do cliente).
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const ALVO = '.btn:not(:disabled):not([disabled]):not([data-faca]), .desk a';
@@ -26,7 +26,7 @@ type Estado = { petalas: HTMLElement[]; r: DOMRect; t0: number; timer: number; m
 
 export default function Petalas() {
   useEffect(() => {
-    if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (!matchMedia('(hover:hover)').matches) return;
     const camada = document.createElement('div');
     camada.setAttribute('aria-hidden', 'true');
     camada.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden';
