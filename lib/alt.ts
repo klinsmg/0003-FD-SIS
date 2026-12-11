@@ -11,6 +11,17 @@ export const ALT = {
   ovas: 'Entrada coberta de ovas, servida em taça sobre gelo',
   torre: 'Torre de dois andares com sushis e gelo seco',
   sashimi: 'Sashimis variados sobre gelo em tigela',
+  'prato-tostado': 'Salmão maçaricado com ovas e cebolinha, erguido por hashis',
+  'prato-sashimi': 'Seleção de sashimis sobre gelo em tigela de metal martelado',
+  'prato-atum': 'Fatia de atum presa em hashis, com uma gota de molho caindo',
+  'prato-hot': 'Hot rolls empanados cobertos por molho escuro',
+  'prato-lagosta': 'Lagosta dourada servida em prato azul e branco',
+  'prato-vieiras': 'Vieiras servidas em conchas sobre gelo, nas mãos do chef',
+  'prato-salmao': 'Sushi prensado de salmão com crocante, erguido por hashis',
+  'prato-croquetes': 'Croquetes dourados sobre molho verde, com brotos',
+  'prato-ikura': 'Sushi envolto em atum, coberto por ovas e ervas',
+  'prato-espetinhos': 'Espetinhos grelhados com molho teriyaki',
+  'prato-crocante': 'Sashimi selado com crocante e molho dourado',
 } as const;
 
 export const foto = (k: keyof typeof ALT) => `/img/oue/${k}.webp`;

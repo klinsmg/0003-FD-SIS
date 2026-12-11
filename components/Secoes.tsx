@@ -13,7 +13,7 @@ export function Cinema({ img, video, prioridade = false, qualidade = 85 }: { img
   return (
     <div className="cinema">
       <Image src={foto(img)} alt={ALT[img]} fill sizes="100vw" quality={qualidade} priority={prioridade} />
-      {video && <VideoFundo src={video} poster={foto(img)} />}
+      {video && <VideoFundo src={video} />}
       <div className="cinema-veu" />
     </div>
   );
@@ -73,16 +73,19 @@ export function Depoimentos() {
   );
 }
 
-export function BlocoReserva({ titulo = 'Reserve a sua noite no OUE Sushi.', texto = 'Escolha a experiência, a data e o número de pessoas. Nossa equipe cuida do resto.' }: { titulo?: string; texto?: string }) {
+export function BlocoReserva({ titulo = <>A sua mesa <em>já espera.</em></>, texto = 'Luz baixa, música ao vivo e o chef conduzindo cada tempo. Você escolhe a noite; o resto é com a gente.' }: { titulo?: React.ReactNode; texto?: string }) {
   return (
     <section className="bloco-final" aria-labelledby="fim-t">
-      <div className="wrap">
+      <Image className="bf-foto" src={foto('hero')} alt="" fill sizes="100vw" />
+      <div className="wrap" data-reveal>
+        <p className="script">reservas</p>
         <h2 id="fim-t">{titulo}</h2>
-        <p>{texto}</p>
-        <div className="flex flex-wrap gap-3 justify-center mt-[26px]">
-          <Link className="btn btn-p" href="/reserva">Fazer reserva</Link>
-          <Link className="btn btn-o" href="/eventos">Eventos e celebrações</Link>
+        <p className="bf-texto">{texto}</p>
+        <div className="bf-acoes">
+          <Link className="btn btn-p" href="/reserva">Reservar minha mesa</Link>
+          <a className="btn btn-o" href={wa('Olá! Gostaria de reservar uma mesa no OUE Sushi.')} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
         </div>
+        <p className="bf-eventos">Vai celebrar com um grupo? <Link href="/eventos">Conheça os eventos</Link></p>
       </div>
     </section>
   );
